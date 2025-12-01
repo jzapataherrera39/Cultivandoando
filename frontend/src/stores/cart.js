@@ -17,6 +17,13 @@ export const useCartStore = defineStore('cart', () => {
         { id: 6, nombre: 'Planta de Albahaca', precio: 12000, tipo: 'produccion' }
     ]);
 
+    // ✅ AGREGADO: Estado: Productos Terapéuticos
+    const productosTerapeuticos = ref([
+        { id: 7, nombre: 'Aceite Esencial Lavanda', precio: 18000, tipo: 'terapeutica' },
+        { id: 8, nombre: 'Té de Manzanilla', precio: 4500, tipo: 'terapeutica' },
+        { id: 9, nombre: 'Pomada de Caléndula', precio: 12000, tipo: 'terapeutica' }
+    ]);
+
     const carrito = ref([]);
 
     // Getters
@@ -33,5 +40,14 @@ export const useCartStore = defineStore('cart', () => {
         carrito.value = [];
     }
 
-    return { productosSalud, productosProduccion, carrito, totalPagar, agregarAlCarrito, vaciarCarrito };
+    // ✅ IMPORTANTE: Agregar productosTerapeuticos al return
+    return { 
+        productosSalud, 
+        productosProduccion, 
+        productosTerapeuticos, // <--- Agregado aquí
+        carrito, 
+        totalPagar, 
+        agregarAlCarrito, 
+        vaciarCarrito 
+    };
 });
